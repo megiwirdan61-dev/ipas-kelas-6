@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jelajah Sejarah Lahirnya Pancasila - Pendidikan Pancasila Kelas VII</title>
+  <style>
+    /* ==========================================================================
+       1. VARIABEL WARNA & RESET DASAR (Merah, Putih, Emas, Biru Nusantara)
+       ========================================================================== */
+    :root {
+      --merah: #c8102e;
+      --merah-gelap: #9b0b22;
+      --putih: #ffffff;
+      --latar: #f4f6fb;
+      --emas: #f59e0b;
+      --emas-muda: #fef3c7;
+      --biru: #1e3a8a;
+      --biru-terang: #3b82f6;
+      --teks: #1f2937;
+      --teks-sekunder: #4b5563;
+      --hijau: #10b981;
+      --radius: 14px;
+      --bayangan: 0 6px 18px rgba(30, 58, 138, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--latar);
+      color: var(--teks);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       2. HALAMAN PEMBUKA (LANDING SCREEN)
+       ========================================================================== */
+    #halaman-pembuka {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--biru) 0%, #172554 55%, var(--merah-gelap) 100%);
+      color: var(--putih);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .kartu-pembuka {
+      background: rgba(255, 255, 255, 0.97);
+      color: var(--teks);
+      max-width: 680px;
+      width: 100%;
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      border-top: 8px solid var(--merah);
+      border-bottom: 6px solid var(--emas);
+      text-align: center;
+      animation: munculHalus 0.6s ease-out;
+    }
+
+    .lencana-mapel {
+      display: inline-block;
+      background: var(--emas-muda);
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      border: 1px solid var(--emas);
+    }
+
+    .ilustrasi-hero {
+      margin: 10px auto 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .kartu-pembuka h1 {
+      color: var(--biru);
+      font-size: 1.85rem;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .kartu-pembuka p.subjudul {
+      color: var(--teks-sekunder);
+      font-size: 0.98rem;
+      margin-bottom: 22px;
+    }
+
+    .form-identitas {
+      text-align: left;
+      background: #f8fafc;
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 20px;
+    }
+
+    .grup-input {
+      margin-bottom: 14px;
+    }
+
+    .grup-input:last-child {
+      margin-bottom: 0;
+    }
+
+    .grup-input label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--biru);
+    }
+
+    .grup-input input, .grup-input select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    .grup-input input:focus, .grup-input select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--biru-terang);
+    }
+
+    .tombol-utama {
+      background: linear-gradient(90deg, var(--merah), var(--merah-gelap));
+      color: var(--putih);
+      border: none;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(200, 16, 46, 0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .tombol-utama:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(200, 16, 46, 0.45);
+    }
+
+    /* ==========================================================================
+       3. HEADER & NAVIGASI UTAMA APLIKASI
+       ========================================================================== */
+    #aplikasi-utama {
+      display: none;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header.topbar {
+      background: linear-gradient(90deg, var(--biru) 0%, #1e40af 70%, var(--merah) 100%);
+      color: var(--putih);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-header h2 {
+      font-size: 1.15rem;
+      letter-spacing: 0.3px;
+    }
+
+    .info-siswa-badge {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tombol-kecil-putih {
+      background: var(--emas);
+      color: #1f2937;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    nav.menu-navigasi {
+      background: var(--putih);
+      padding: 10px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      border-bottom: 2px solid #e2e8f0;
+      scrollbar-width: thin;
+    }
+
+    .nav-btn {
+      background: #f1f5f9;
+      color: var(--teks);
+      border: 1px solid #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .nav-btn.aktif {
+      background: var(--biru);
+      color: var(--putih);
+      border-color: var(--biru);
+    }
+
+    /* ==========================================================================
+       4. KONTEN UTAMA & KARTU MODUL
+       ========================================================================== */
+    main.kontainer {
+      max-width: 960px;
+      width: 100%;
+      margin: 22px auto;
+      padding: 0 16px 40px;
+      flex: 1;
+    }
+
+    .bagian-modul {
+      display: none;
+      background: var(--putih);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--bayangan);
+      border-top: 5px solid var(--biru);
+      animation: munculHalus 0.35s ease;
+    }
+
+    .bagian-modul.aktif {
+      display: block;
+    }
+
+    .judul-bagian {
+      color: var(--biru);
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .deskripsi-bagian {
+      color: var(--teks-sekunder);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    /* ==========================================================================
+       5. MATERI PEMBELAJARAN & INFOGRAFIS
+       ========================================================================== */
+    .progress-materi-bar {
+      background: #e2e8f0;
+      height: 10px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-materi-isi {
+      background: linear-gradient(90deg, var(--emas), var(--merah));
+      height: 100%;
+      width: 12.5%;
+      transition: width 0.3s ease;
+    }
+
+    .kartu-materi-konten {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .kartu-materi-konten h3 {
+      color: var(--merah);
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+
+    .infografis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .kotak-info {
+      background: var(--putih);
+      border-left: 4px solid var(--emas);
+      padding: 14px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .kotak-info h4 {
+      color: var(--biru);
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .navigasi-materi-bawah {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tombol-sekunder {
+      background: var(--biru);
+      color: var(--putih);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tombol-sekunder:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .tombol-docs {
+      background: #1d4ed8;
+      color: var(--putih);
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid var(--emas);
+    }
+
+    /* ==========================================================================
+       6. JELAJAH TOKOH SEJARAH & MODAL POP-UP
+       ========================================================================== */
+    .grid-tokoh {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .kartu-tokoh {
+      background: var(--putih);
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .kartu-tokoh:hover {
+      transform: translateY(-4px);
+      border-color: var(--emas);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .avatar-tokoh {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--putih);
+      background: linear-gradient(135deg, var(--biru), var(--merah));
+      border: 3px solid var(--emas);
+    }
+
+    .kartu-tokoh h4 {
+      color: var(--biru);
+      font-size: 1.02rem;
+      margin-bottom: 4px;
+    }
+
+    .kartu-tokoh span {
+      font-size: 0.82rem;
+      color: var(--teks-sekunder);
+      display: block;
+    }
+
+    /* Modal Pop-up */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.7);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-konten {
+      background: var(--putih);
+      max-width: 520px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 24px;
+      position: relative;
+      border-top: 6px solid var(--merah);
+      animation: munculHalus 0.25s ease;
+    }
+
+    .tutup-modal {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       7. TIMELINE SEJARAH INTERAKTIF
+       ========================================================================== */
+    .timeline-wadah {
+      position: relative;
+      padding-left: 28px;
+      border-left: 4px solid var(--merah);
+      margin-left: 10px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 18px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .timeline-item:hover {
+      background: #eff6ff;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -38px;
+      top: 18px;
+      width: 16px;
+      height: 16px;
+      background: var(--emas);
+      border: 3px solid var(--biru);
+      border-radius: 50%;
+    }
+
+    .timeline-tanggal {
+      font-weight: 800;
+      color: var(--merah);
+      font-size: 0.9rem;
+    }
+
+    .timeline-detail {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+      color: var(--teks);
+      font-size: 0.94rem;
+    }
+
+    .timeline-item.terbuka .timeline-detail {
+      display: block;
+    }
+
+    /* ==========================================================================
+       8. VIDEO PEMBELAJARAN
+       ========================================================================== */
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #000;
+      border: 3px solid var(--biru);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ==========================================================================
+       9. KUIS INTERAKTIF
+       ========================================================================== */
+    .opsi-jawaban {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .opsi-jawaban:hover:not(:disabled) {
+      border-color: var(--biru-terang);
+      background: #eff6ff;
+    }
+
+    .opsi-jawaban.benar {
+      background: #d1fae5;
+      border-color: var(--hijau);
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .opsi-jawaban.salah {
+      background: #fee2e2;
+      border-color: var(--merah);
+      color: #991b1b;
+    }
+
+    .kotak-pembahasan {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #fefce8;
+      border-left: 5px solid var(--emas);
+    }
+
+    /* ==========================================================================
+       10. PERMAINAN EDUKATIF (COCOKKAN & URUTKAN)
+       ========================================================================== */
+    .game-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .game-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .item-cocok {
+      padding: 12px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+
+    .item-cocok.dipilih {
+      border-color: var(--emas);
+      background: var(--emas-muda);
+      font-weight: 700;
+    }
+
+    .item-cocok.selesai {
+      border-color: var(--hijau);
+      background: #d1fae5;
+      color: #065f46;
+      cursor: default;
+    }
+
+    .urutan-baris {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .tombol-urut {
+      background: var(--biru);
+      color: white;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+
+    /* ==========================================================================
+       11. EVALUASI & TABEL HASIL
+       ========================================================================== */
+    .tabel-evaluasi {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+    }
+
+    .tabel-evaluasi th, .tabel-evaluasi td {
+      border: 1px solid #cbd5e1;
+      padding: 12px;
+      text-align: left;
+    }
+
+    .tabel-evaluasi th {
+      background: #eff6ff;
+      color: var(--biru);
+      width: 35%;
+    }
+
+    .status-kirim {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      display: none;
+      font-weight: 600;
+    }
+
+    @keyframes munculHalus {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HALAMAN PEMBUKA
+       ======================================================================== -->
+  <section id="halaman-pembuka">
+    <div class="kartu-pembuka">
+      <div class="lencana-mapel">PENDIDIKAN PANCASILA • SMP KELAS VII</div>
+
+      <!-- Ilustrasi Vektor Garuda & Semangat Kebangsaan -->
+      <div class="ilustrasi-hero">
+        <svg width="92" height="92" viewBox="0 0 100 100" aria-label="Ilustrasi Perisai Pancasila">
+          <circle cx="50" cy="50" r="46" fill="#fef3c7" stroke="#f59e0b" stroke-width="4"/>
+          <path d="M50 16 L80 28 L76 62 C74 75 50 86 50 86 C50 86 26 75 24 62 L20 28 Z" fill="#c8102e" stroke="#1e3a8a" stroke-width="3"/>
+          <polygon points="50,34 54,45 66,45 56,52 60,64 50,57 40,64 44,52 34,45 46,45" fill="#f59e0b"/>
+        </svg>
+      </div>
+
+      <h1>JELAJAH SEJARAH LAHIRNYA PANCASILA</h1>
+      <p class="subjudul">Media Pembelajaran Interaktif untuk Memahami Perjuangan Para Pendiri Bangsa Merumuskan Dasar Negara Indonesia</p>
+
+      <div class="form-identitas">
+        <div class="grup-input">
+          <label for="input-nama">Nama Lengkap Peserta Didik:</label>
+          <input type="text" id="input-nama" placeholder="Contoh: Ahmad Rizky Pratama" required />
+        </div>
+        <div class="grup-input">
+          <label for="input-kelas">Kelas:</label>
+          <select id="input-kelas">
+            <option value="">-- Pilih Kelas --</option>
+            <option value="VII-A">VII-A</option>
+            <option value="VII-B">VII-B</option>
+            <option value="VII-C">VII-C</option>
+            <option value="VII-D">VII-D</option>
+            <option value="VII-E">VII-E</option>
+            <option value="VII-F">VII-F</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="tombol-utama" onclick="mulaiBelajar()">MULAI BELAJAR 🚀</button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       APLIKASI UTAMA
+       ======================================================================== -->
+  <div id="aplikasi-utama">
+    <header class="topbar">
+      <div class="brand-header">
+        <span>🇮🇩</span>
+        <h2>Jelajah Sejarah Lahirnya Pancasila</h2>
+      </div>
+      <div class="info-siswa-badge">
+        <span id="label-identitas-siswa">Siswa: -</span>
+        <button class="tombol-kecil-putih" onclick="kembaliKePembuka()">Ganti Nama</button>
+      </div>
+    </header>
+
+    <!-- MENU NAVIGASI INTERAKTIF -->
+    <nav class="menu-navigasi" id="menu-utama">
+      <button class="nav-btn aktif" onclick="bukaTab('petunjuk', this)">1. Petunjuk</button>
+      <button class="nav-btn" onclick="bukaTab('tujuan', this)">2. Tujuan</button>
+      <button class="nav-btn" onclick="bukaTab('materi', this)">3. Materi</button>
+      <button class="nav-btn" onclick="bukaTab('tokoh', this)">4. Tokoh Sejarah</button>
+      <button class="nav-btn" onclick="bukaTab('timeline', this)">5. Timeline</button>
+      <button class="nav-btn" onclick="bukaTab('video', this)">6. Video</button>
+      <button class="nav-btn" onclick="bukaTab('kuis', this)">7. Kuis</button>
+      <button class="nav-btn" onclick="bukaTab('game', this)">8. Permainan</button>
+      <button class="nav-btn" onclick="bukaTab('refleksi', this)">9. Refleksi</button>
+      <button class="nav-btn" onclick="bukaTab('evaluasi', this)">10. Evaluasi</button>
+    </nav>
+
+    <main class="kontainer">
+      <!-- 1. PETUNJUK PENGGUNAAN -->
+      <section id="tab-petunjuk" class="bagian-modul aktif">
+        <h3 class="judul-bagian">📘 Petunjuk Penggunaan Media</h3>
+        <p class="deskripsi-bagian">Ikuti langkah-langkah berikut agar pengalaman belajarmu maksimal dan nilaimu tercatat dengan baik.</p>
+        <div class="infografis-grid">
+          <div class="kotak-info">
+            <h4>Langkah 1: Pelajari Materi</h4>
+            <p>Baca 8 bagian materi sejarah secara berurutan menggunakan tombol <strong>Sebelumnya</strong> dan <strong>Selanjutnya</strong>.</p>
+          </div>
+          <div class="kotak-info">
+            <h4>Langkah 2: Eksplorasi Tokoh & Waktu</h4>
+            <p>Klik kartu tokoh untuk membuka biografi singkat, dan klik peristiwa pada Timeline untuk melihat detail sejarah.</p>
+          </div>
+          <div class="kotak-info">
+            <h4>Langkah 3: Kuis & Permainan</h4>
+            <p>Kerjakan 10 soal kuis serta 2 tantangan permainan edukatif untuk menguji pemahamanmu.</p>
+          </div>
+          <div class="kotak-info">
+            <h4>Langkah 4: Refleksi & Kirim Hasil</h4>
+            <p>Isi refleksi pembelajaran, lalu buka menu <strong>Evaluasi</strong> untuk mengirim hasil belajarmu kepada guru.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. TUJUAN PEMBELAJARAN -->
+      <section id="tab-tujuan" class="bagian-modul">
+        <h3 class="judul-bagian">🎯 Tujuan Pembelajaran</h3>
+        <p class="deskripsi-bagian">Capaian Pembelajaran Pendidikan Pancasila Fase D (Kelas VII SMP):</p>
+        <ul style="margin-left: 20px; line-height: 1.9;">
+          <li>Peserta didik mampu menjelaskan latar belakang pembentukan <strong>BPUPKI</strong> oleh pemerintah Jepang.</li>
+          <li>Peserta didik mampu membandingkan rumusan dasar negara yang diusulkan oleh <strong>Mohammad Yamin, Soepomo, dan Ir. Soekarno</strong> pada sidang pertama BPUPKI.</li>
+          <li>Peserta didik mampu menguraikan makna peristiwa pidato Ir. Soekarno pada tanggal <strong>1 Juni 1945</strong> sebagai hari lahirnya istilah Pancasila.</li>
+          <li>Peserta didik mampu menjelaskan peran <strong>Panitia Sembilan</strong> dalam merumuskan <strong>Piagam Jakarta</strong> (22 Juni 1945).</li>
+          <li>Peserta didik mampu meneladani sikap musyawarah dan toleransi para pendiri bangsa pada sidang <strong>PPKI 18 Agustus 1945</strong> saat menetapkan Pancasila dalam Pembukaan UUD 1945.</li>
+        </ul>
+      </section>
+
+      <!-- 3. MATERI PEMBELAJARAN -->
+      <section id="tab-materi" class="bagian-modul">
+        <h3 class="judul-bagian">📚 Materi Pembelajaran</h3>
+        <p class="deskripsi-bagian">Jelajahi 8 tahapan sejarah perumusan hingga penetapan Pancasila sebagai dasar negara.</p>
+
+        <div class="progress-materi-bar">
+          <div class="progress-materi-isi" id="bar-progres-materi"></div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--biru); font-weight: 700; margin-bottom: 10px;" id="indikator-halaman-materi">Bagian 1 dari 8</p>
+
+        <div class="kartu-materi-konten" id="wadah-isi-materi">
+          <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+
+        <div class="navigasi-materi-bawah">
+          <div>
+            <button class="tombol-sekunder" id="btn-materi-prev" onclick="gantiMateri(-1)">⬅ Sebelumnya</button>
+            <button class="tombol-sekunder" id="btn-materi-next" onclick="gantiMateri(1)">Selanjutnya ➡</button>
+          </div>
+          <a id="link-google-docs" href="#" target="_blank" class="tombol-docs">📄 Baca Materi Lengkap (Google Docs)</a>
+        </div>
+      </section>
+
+      <!-- 4. JELAJAH TOKOH SEJARAH -->
+      <section id="tab-tokoh" class="bagian-modul">
+        <h3 class="judul-bagian">👥 Jelajah Tokoh Sejarah</h3>
+        <p class="deskripsi-bagian">Klik salah satu kartu tokoh di bawah ini untuk melihat peran, gagasan, dan fakta menariknya!</p>
+        <div class="grid-tokoh" id="daftar-kartu-tokoh"></div>
+      </section>
+
+      <!-- 5. TIMELINE SEJARAH -->
+      <section id="tab-timeline" class="bagian-modul">
+        <h3 class="judul-bagian">⏳ Timeline Sejarah Lahirnya Pancasila</h3>
+        <p class="deskripsi-bagian">Klik setiap tanggal peristiwa bersejarah di bawah ini untuk membuka penjelasan lengkapnya.</p>
+        <div class="timeline-wadah" id="daftar-timeline"></div>
+      </section>
+
+      <!-- 6. VIDEO PEMBELAJARAN -->
+      <section id="tab-video" class="bagian-modul">
+        <h3 class="judul-bagian">🎬 Video Pembelajaran</h3>
+        <p class="deskripsi-bagian">Simak tayangan video berikut untuk memperkuat pemahamanmu tentang sejarah lahirnya Pancasila.</p>
+        <div class="video-wrapper">
+          <iframe id="iframe-video-youtube" src="" title="Video Sejarah Lahirnya Pancasila" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p style="margin-top: 12px; font-size: 0.88rem; color: var(--teks-sekunder);">
+          <em>Catatan: Jika video tidak tampil karena koneksi internet terbatas, kamu tetap dapat mempelajari seluruh ringkasan materi pada menu <strong>Materi</strong> dan <strong>Timeline</strong>.</em>
+        </p>
+      </section>
+
+      <!-- 7. KUIS INTERAKTIF -->
+      <section id="tab-kuis" class="bagian-modul">
+        <h3 class="judul-bagian">📝 Kuis Interaktif (10 Soal)</h3>
+        <p class="deskripsi-bagian">Pilih jawaban yang paling tepat. Pembahasan akan langsung muncul setelah kamu menjawab.</p>
+
+        <div id="area-kuis-aktif">
+          <p style="font-weight: 700; color: var(--merah); margin-bottom: 10px;" id="nomor-soal-kuis">Soal 1 dari 10</p>
+          <h4 id="teks-pertanyaan-kuis" style="font-size: 1.12rem; margin-bottom: 16px;"></h4>
+          <div id="pilihan-jawaban-kuis"></div>
+          <div class="kotak-pembahasan" id="pembahasan-kuis"></div>
+          <button class="tombol-sekunder" id="btn-soal-berikutnya" style="display:none; margin-top: 14px;" onclick="soalBerikutnya()">Soal Berikutnya ➡</button>
+        </div>
+
+        <div id="area-hasil-kuis" style="display:none; text-align:center; padding: 20px;">
+          <h3 style="color: var(--biru); font-size: 1.5rem;">Hasil Kuis Kamu</h3>
+          <p style="font-size: 2.6rem; font-weight: 800; color: var(--merah); margin: 10px 0;" id="tampil-skor-kuis">0</p>
+          <p style="font-weight: 700; font-size: 1.1rem; margin-bottom: 18px;" id="tampil-predikat-kuis"></p>
+          <button class="tombol-sekunder" onclick="mulaiUlangKuis()">🔄 Ulangi Kuis</button>
+        </div>
+      </section>
+
+      <!-- 8. PERMAINAN EDUKATIF -->
+      <section id="tab-game" class="bagian-modul">
+        <h3 class="judul-bagian">🎮 Permainan Edukatif</h3>
+        <p class="deskripsi-bagian">Selesaikan dua tantangan di bawah ini untuk meraih skor maksimal 100 poin!</p>
+
+        <!-- Tantangan 1: Mencocokkan Tokoh & Gagasan -->
+        <div style="background:#f8fafc; padding:16px; border-radius:12px; border:1px solid #cbd5e1; margin-bottom:22px;">
+          <h4 style="color:var(--biru); margin-bottom:6px;">Tantangan 1: Cocokkan Tokoh dengan Gagasannya (50 Poin)</h4>
+          <p style="font-size:0.88rem; color:var(--teks-sekunder);">Klik satu kartu di kolom kiri (Tokoh), lalu klik pasangannya di kolom kanan (Gagasan).</p>
+          <div class="game-grid">
+            <div id="kolom-tokoh-game"></div>
+            <div id="kolom-gagasan-game"></div>
+          </div>
+          <p id="feedback-game-1" style="margin-top:8px; font-weight:700;"></p>
+        </div>
+
+        <!-- Tantangan 2: Mengurutkan Peristiwa Sejarah -->
+        <div style="background:#f8fafc; padding:16px; border-radius:12px; border:1px solid #cbd5e1;">
+          <h4 style="color:var(--biru); margin-bottom:6px;">Tantangan 2: Susun Urutan Peristiwa Sejarah (50 Poin)</h4>
+          <p style="font-size:0.88rem; color:var(--teks-sekunder); margin-bottom:10px;">Gunakan tombol ⬆ dan ⬇ untuk menyusun peristiwa dari yang paling awal (atas) hingga paling akhir (bawah).</p>
+          <div id="daftar-urutan-game"></div>
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="tombol-sekunder" onclick="periksaUrutanSejarah()">✅ Periksa Urutan</button>
+            <button class="tombol-kecil-putih" style="padding:10px 14px; font-size:0.9rem;" onclick="resetPermainan()">🔄 Ulang Permainan</button>
+          </div>
+          <p id="feedback-game-2" style="margin-top:10px; font-weight:700;"></p>
+        </div>
+      </section>
+
+      <!-- 9. REFLEKSI PEMBELAJARAN -->
+      <section id="tab-refleksi" class="bagian-modul">
+        <h3 class="judul-bagian">💭 Refleksi Pembelajaran</h3>
+        <p class="deskripsi-bagian">Tuliskan pemikiran dan pemahamanmu secara jujur setelah mempelajari sejarah lahirnya Pancasila.</p>
+
+        <div class="grup-input">
+          <label for="refleksi-1">1. Apa pengetahuan baru yang kamu peroleh hari ini?</label>
+          <textarea id="refleksi-1" rows="3" placeholder="Tuliskan jawabanmu di sini..."></textarea>
+        </div>
+        <div class="grup-input">
+          <label for="refleksi-2">2. Mengapa kita sebagai pelajar perlu memahami sejarah lahirnya Pancasila?</label>
+          <textarea id="refleksi-2" rows="3" placeholder="Tuliskan jawabanmu di sini..."></textarea>
+        </div>
+        <div class="grup-input">
+          <label for="refleksi-3">3. Bagaimana cara menerapkan nilai-nilai Pancasila dalam kehidupan sehari-hari di sekolah dan rumah?</label>
+          <textarea id="refleksi-3" rows="3" placeholder="Tuliskan jawabanmu di sini..."></textarea>
+        </div>
+        <button class="tombol-sekunder" onclick="simpanRefleksiLokal()">💾 Simpan Jawaban Refleksi</button>
+        <p id="notif-refleksi" style="color:var(--hijau); font-weight:700; margin-top:10px; display:none;">✔ Jawaban refleksi tersimpan! Silakan buka menu Evaluasi untuk mengirim hasil ke guru.</p>
+      </section>
+
+      <!-- 10. EVALUASI & HASIL BELAJAR -->
+      <section id="tab-evaluasi" class="bagian-modul">
+        <h3 class="judul-bagian">📊 Evaluasi & Rekap Hasil Belajar</h3>
+        <p class="deskripsi-bagian">Periksa kembali seluruh capaian belajarmu sebelum mengirimkannya ke Google Sheets guru.</p>
+
+        <table class="tabel-evaluasi">
+          <tr><th>Nama Peserta Didik</th><td id="eval-nama">-</td></tr>
+          <tr><th>Kelas</th><td id="eval-kelas">-</td></tr>
+          <tr><th>Tanggal Pengerjaan</th><td id="eval-tanggal">-</td></tr>
+          <tr><th>Skor Kuis Interaktif</th><td id="eval-skor-kuis">0 / 100</td></tr>
+          <tr><th>Skor Permainan Edukatif</th><td id="eval-skor-game">0 / 100</td></tr>
+          <tr><th>Keterangan Hasil Belajar</th><td id="eval-keterangan">-</td></tr>
+          <tr><th>Ringkasan Refleksi</th><td id="eval-refleksi">-</td></tr>
+        </table>
+
+        <button class="tombol-utama" id="btn-kirim-sheets" onclick="kirimDataKeGoogleSheets()">📤 Kirim Hasil Belajar ke Guru (Google Sheets)</button>
+        <div id="status-pengiriman" class="status-kirim"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL POP-UP DETAIL TOKOH -->
+  <div class="modal-overlay" id="modal-tokoh" onclick="tutupModalTokoh(event)">
+    <div class="modal-konten">
+      <button class="tutup-modal" onclick="document.getElementById('modal-tokoh').style.display='none'">✕</button>
+      <div class="avatar-tokoh" id="modal-avatar"></div>
+      <h3 id="modal-nama-tokoh" style="color:var(--biru); text-align:center; margin-bottom:4px;"></h3>
+      <p id="modal-peran-tokoh" style="color:var(--merah); font-weight:700; text-align:center; font-size:0.92rem; margin-bottom:14px;"></p>
+      <div style="background:#f8fafc; padding:14px; border-radius:10px; border:1px solid #e2e8f0;">
+        <p style="margin-bottom:10px;"><strong>Gagasan / Kontribusi Utama:</strong><br><span id="modal-gagasan-tokoh"></span></p>
+        <p><strong>💡 Fakta Menarik:</strong><br><span id="modal-fakta-tokoh"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       LOGIKA JAVASCRIPT & INTEGRASI GOOGLE WORKSPACE
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       KONFIGURASI TAUTAN GOOGLE WORKSPACE & VIDEO (EDIT BAGIAN INI)
+       ======================================================================== */
+    const GOOGLE_DOCS_URL = "MASUKKAN_LINK_GOOGLE_DOCS";
+    const GOOGLE_SCRIPT_URL = "MASUKKAN_URL_WEB_APP_GOOGLE_APPS_SCRIPT";
+    // Ganti URL embed YouTube berikut sesuai video pilihan guru (gunakan format /embed/ID_VIDEO)
+    const YOUTUBE_EMBED_URL = "https://www.youtube.com/embed/2-sN8Z2T-G0";
+
+    /* ========================================================================
+       DATA PEMBELAJARAN (MATERI, TOKOH, TIMELINE, KUIS, PERMAINAN)
+       ======================================================================== */
+    const dataMateri = [
+      {
+        judul: "a. Latar Belakang Pembentukan BPUPKI",
+        isi: `
+          <p>Pada tahun 1944, posisi Jepang dalam Perang Asia Timur Raya semakin terdesak oleh pasukan Sekutu. Untuk menarik simpati rakyat Indonesia agar mau membantu Jepang, Perdana Menteri Jepang <strong>Kuniaki Koiso</strong> memberikan janji kemerdekaan pada <strong>7 September 1944</strong>.</p>
+          <div class="infografis-grid">
+            <div class="kotak-info">
+              <h4>📅 Tanggal Pembentukan</h4>
+              <p>Diumumkan <strong>1 Maret 1945</strong> dan diresmikan pada <strong>29 April 1945</strong>.</p>
+            </div>
+            <div class="kotak-info">
+              <h4>🏛️ Nama Lembaga</h4>
+              <p><strong>BPUPKI</strong> (<em>Dokuritsu Junbi Cosakai</em>) diketuai oleh <strong>Dr. K.R.T. Radjiman Wedyodiningrat</strong>.</p>
+            </div>
+            <div class="kotak-info">
+              <h4>🎯 Tugas Utama</h4>
+              <p>Menyelidiki dan mempersiapkan hal-hal penting mengenai tata pemerintahan Indonesia merdeka.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        judul: "b. Sidang Pertama BPUPKI (29 Mei – 1 Juni 1945)",
+        isi: `
+          <p>Sidang pertama BPUPKI berlangsung di Gedung <em>Chuo Sangi In</em> (sekarang Gedung Pancasila, Jakarta) dari tanggal <strong>29 Mei sampai 1 Juni 1945</strong>.</p>
+          <p style="margin-top:10px;">Ketua BPUPKI, Dr. Radjiman Wedyodiningrat, mengajukan pertanyaan kunci kepada seluruh anggota sidang: <em>"Apa dasar negara Indonesia yang akan kita bentuk?"</em></p>
+          <div class="kotak-info" style="margin-top:12px;">
+            <h4>🗣️ Tiga Tokoh Pengusul Dasar Negara</h4>
+            <p>Menanggapi pertanyaan tersebut, tampil tiga tokoh utama yang menyampaikan gagasannya secara berurutan: <strong>Mohammad Yamin</strong> (29 Mei), <strong>Soepomo</strong> (31 Mei), dan <strong>Ir. Soekarno</strong> (1 Juni).</p>
+          </div>
+        `
+      },
+      {
+        judul: "c. Gagasan Dasar Negara dari Para Pendiri Bangsa",
+        isi: `
+          <p>Berikut perbandingan pokok pikiran rumusan dasar negara yang disampaikan dalam sidang pertama BPUPKI:</p>
+          <div class="infografis-grid">
+            <div class="kotak-info">
+              <h4>1. Mohammad Yamin (29 Mei 1945)</h4>
+              <p>Menyampaikan 5 asas secara lisan: Peri Kebangsaan, Peri Kemanusiaan, Peri Ketuhanan, Peri Kerakyatan, dan Kesejahteraan Rakyat.</p>
+            </div>
+            <div class="kotak-info">
+              <h4>2. Prof. Dr. Soepomo (31 Mei 1945)</h4>
+              <p>Menekankan konsep <strong>Negara Integralistik</strong> (persatuan antara pemimpin dan rakyat): Persatuan, Kekeluargaan, Keseimbangan Lahir Batin, Musyawarah, dan Keadilan Rakyat.</p>
+            </div>
+            <div class="kotak-info">
+              <h4>3. Ir. Soekarno (1 Juni 1945)</h4>
+              <p>Mengusulkan 5 prinsip: Kebangsaan Indonesia, Internasionalisme/Perikemanusiaan, Mufakat/Demokrasi, Kesejahteraan Sosial, dan Ketuhanan yang Berkebudayaan.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        judul: "d. Peristiwa Pidato Ir. Soekarno 1 Juni 1945 tentang Pancasila",
+        isi: `
+          <p>Pada tanggal <strong>1 Juni 1945</strong>, Ir. Soekarno menyampaikan pidato tanpa teks yang memukau seluruh peserta sidang BPUPKI.</p>
+          <p style="margin-top:10px;">Atas saran seorang ahli bahasa (Muhammad Yamin), Ir. Soekarno menamai kelima prinsip dasar negara tersebut dengan nama <strong>PANCASILA</strong> (<em>Panca</em> berarti lima, <em>Sila</em> berarti asas atau dasar).</p>
+          <div class="kotak-info" style="margin-top:12px;">
+            <h4>🇮🇩 Hari Lahir Pancasila</h4>
+            <p>Peristiwa bersejarah pidato 1 Juni 1945 inilah yang diperingati bangsa Indonesia setiap tahun sebagai <strong>Hari Lahir Pancasila</strong>.</p>
+          </div>
+        `
+      },
+      {
+        judul: "e. Pembentukan Panitia Sembilan",
+        isi: `
+          <p>Setelah sidang pertama BPUPKI berakhir, belum tercapai kesepakatan final mengenai rumusan dasar negara. Oleh karena itu, dibentuklah panitia kecil beranggotakan 9 orang yang dikenal sebagai <strong>Panitia Sembilan</strong>.</p>
+          <div class="kotak-info" style="margin-top:12px;">
+            <h4>🤝 Komposisi Anggota</h4>
+            <p>Dipimpin oleh <strong>Ir. Soekarno</strong> dengan wakil <strong>Drs. Mohammad Hatta</strong>, panitia ini menjembatani aspirasi golongan kebangsaan dan golongan Islam demi persatuan bangsa.</p>
+          </div>
+        `
+      },
+      {
+        judul: "f. Perumusan Piagam Jakarta (22 Juni 1945)",
+        isi: `
+          <p>Pada tanggal <strong>22 Juni 1945</strong>, Panitia Sembilan mengadakan rapat di kediaman Ir. Soekarno (Jl. Pegangsaan Timur No. 56, Jakarta) dan menghasilkan rancangan mukadimah hukum dasar yang oleh Mr. Mohammad Yamin dinamai <strong>Piagam Jakarta (<em>Jakarta Charter</em>)</strong>.</p>
+          <div class="kotak-info" style="margin-top:12px;">
+            <h4>📜 Bunyi Sila Pertama dalam Piagam Jakarta</h4>
+            <p><em>"Ketuhanan, dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya."</em> Kalimat inilah yang kelak dimusyawarahkan kembali demi menjaga keutuhan Indonesia Timur.</p>
+          </div>
+        `
+      },
+      {
+        judul: "g. Sidang PPKI pada 18 Agustus 1945",
+        isi: `
+          <p>Sehari setelah Proklamasi Kemerdekaan Indonesia (17 Agustus 1945), <strong>Panitia Persiapan Kemerdekaan Indonesia (PPKI)</strong> menggelar sidang pertama pada <strong>18 Agustus 1945</strong>.</p>
+          <p style="margin-top:10px;">Sebelum sidang dimulai, Drs. Mohammad Hatta mengajak tokoh-tokoh Islam bermusyawarah mengenai keberatan warga Indonesia bagian Timur terhadap tujuh kata pada sila pertama Piagam Jakarta.</p>
+          <div class="kotak-info" style="margin-top:12px;">
+            <h4>🌟 Semangat Toleransi & Kebesaran Jiwa</h4>
+            <p>Demi persatuan bangsa, para tokoh sepakat mengubah sila pertama menjadi <strong>"Ketuhanan Yang Maha Esa"</strong>.</p>
+          </div>
+        `
+      },
+      {
+        judul: "h. Penetapan Pancasila dalam Pembukaan UUD 1945",
+        isi: `
+          <p>Pada sidang PPKI tanggal <strong>18 Agustus 1945</strong>, disahkanlah Undang-Undang Dasar Negara Republik Indonesia Tahun 1945.</p>
+          <p style="margin-top:10px;">Rumusan final <strong>Pancasila</strong> yang sah dan mengikat secara konstitusional tercantum dalam <strong>Pembukaan UUD 1945 alinea keempat</strong>:</p>
+          <ol style="margin: 12px 0 0 22px; font-weight:600; color:var(--biru);">
+            <li>Ketuhanan Yang Maha Esa</li>
+            <li>Kemanusiaan yang adil dan beradab</li>
+            <li>Persatuan Indonesia</li>
+            <li>Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan</li>
+            <li>Keadilan sosial bagi seluruh rakyat Indonesia</li>
+          </ol>
+        `
+      }
+    ];
+
+    const dataTokoh = [
+      {
+        inisial: "IS",
+        nama: "Ir. Soekarno",
+        peran: "Ketua Panitia Sembilan & Penggagas Istilah Pancasila",
+        gagasan: "Menyampaikan pidato pada 1 Juni 1945 yang merumuskan lima dasar negara dan menamainya Pancasila.",
+        fakta: "Pidato 1 Juni 1945 disampaikan secara spontan tanpa membawa teks naskah tertulis."
+      },
+      {
+        inisial: "MY",
+        nama: "Mr. Mohammad Yamin",
+        peran: "Anggota BPUPKI & Panitia Sembilan",
+        gagasan: "Pembicara pertama pada sidang BPUPKI (29 Mei 1945) yang mengusulkan lima asas dasar negara serta memberi nama Piagam Jakarta.",
+        fakta: "Merupakan seorang sastrawan, sejarawan, sekaligus ahli hukum tata negara."
+      },
+      {
+        inisial: "SP",
+        nama: "Prof. Dr. Soepomo",
+        peran: "Anggota BPUPKI & Ketua Panitia Kecil Perancang UUD",
+        gagasan: "Mengusulkan konsep Negara Integralistik (persatuan antara pemimpin dan seluruh rakyat) pada 31 Mei 1945.",
+        fakta: "Dikenal sebagai pakar hukum adat Indonesia yang sangat mendalami nilai kekeluargaan Nusantara."
+      },
+      {
+        inisial: "MH",
+        nama: "Drs. Mohammad Hatta",
+        peran: "Wakil Ketua Panitia Sembilan & Wakil Ketua PPKI",
+        gagasan: "Memelopori musyawarah perubahan sila pertama Piagam Jakarta menjadi 'Ketuhanan Yang Maha Esa' demi persatuan nasional.",
+        fakta: "Menjunjung tinggi nilai musyawarah dan toleransi antarumat beragama."
+      },
+      {
+        inisial: "WH",
+        nama: "K.H. Wachid Hasyim",
+        peran: "Anggota BPUPKI & Panitia Sembilan",
+        gagasan: "Mewakili kalangan pesantren/Islam dan berperan besar dalam kompromi perumusan sila Ketuhanan yang menyatukan bangsa.",
+        fakta: "Menjadi Menteri Agama pertama Republik Indonesia dalam kabinet presidensial."
+      },
+      {
+        inisial: "AM",
+        nama: "Mr. A.A. Maramis",
+        peran: "Anggota BPUPKI & Panitia Sembilan",
+        gagasan: "Satu-satunya anggota Panitia Sembilan yang beragama Kristen; turut menyetujui Piagam Jakarta dan perubahan sila pertama.",
+        fakta: "Berasal dari Minahasa, Sulawesi Utara, dan kelak menjadi Menteri Keuangan RI."
+      },
+      {
+        inisial: "AS",
+        nama: "H. Agus Salim",
+        peran: "Anggota Panitia Sembilan",
+        gagasan: "Memberikan pandangan diplomatis dan keagamaan dalam menyelaraskan nilai Islam dan kebangsaan pada Piagam Jakarta.",
+        fakta: "Dijuluki 'The Grand Old Man' karena kepiawaian diplomasinya dan menguasai banyak bahasa asing."
+      },
+      {
+        inisial: "AT",
+        nama: "Abikoesno Tjokrosoejoso",
+        peran: "Anggota Panitia Sembilan",
+        gagasan: "Turut merumuskan dan menandatangani Piagam Jakarta pada 22 Juni 1945.",
+        fakta: "Seorang arsitek sekaligus tokoh pergerakan Syarikat Islam."
+      }
+    ];
+
+    const dataTimeline = [
+      {
+        tanggal: "29 April 1945",
+        judul: "Peresmian BPUPKI",
+        detail: "BPUPKI resmi dilantik oleh Jepang beranggotakan 62 tokoh bangsa Indonesia dan 7 anggota istimewa dari Jepang."
+      },
+      {
+        tanggal: "29 Mei – 1 Juni 1945",
+        judul: "Sidang Pertama BPUPKI",
+        detail: "Membahas rumusan dasar negara. Mohammad Yamin, Soepomo, dan Ir. Soekarno menyampaikan gagasan lima dasar negara."
+      },
+      {
+        tanggal: "1 Juni 1945",
+        judul: "Pidato Lahirnya Istilah Pancasila",
+        detail: "Ir. Soekarno memperkenalkan istilah 'Pancasila' sebagai nama dasar negara Indonesia merdeka."
+      },
+      {
+        tanggal: "22 Juni 1945",
+        judul: "Piagam Jakarta (Panitia Sembilan)",
+        detail: "Panitia Sembilan berhasil menyepakati rancangan Pembukaan Hukum Dasar yang memuat rumusan Pancasila."
+      },
+      {
+        tanggal: "18 Agustus 1945",
+        judul: "Sidang PPKI & Penetapan UUD 1945",
+        detail: "PPKI mengesahkan UUD 1945. Sila pertama disepakati menjadi 'Ketuhanan Yang Maha Esa' demi keutuhan bangsa."
+      }
+    ];
+
+    const dataKuis = [
+      {
+        tanya: "1. Apa kepanjangan dari BPUPKI yang dibentuk pada masa pendudukan Jepang?",
+        opsi: [
+          "Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia",
+          "Badan Persiapan Untuk Pembangunan Kemerdekaan Indonesia",
+          "Barisan Pemuda Untuk Pertahanan Kemerdekaan Indonesia",
+          "Badan Pengurus Usaha-Usaha Perjuangan Kemerdekaan Indonesia"
+        ],
+        benar: 0,
+        bahas: "BPUPKI adalah singkatan dari Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia (Dokuritsu Junbi Cosakai)."
+      },
+      {
+        tanya: "2. Siapakah tokoh yang menjabat sebagai Ketua BPUPKI?",
+        opsi: [
+          "Ir. Soekarno",
+          "Dr. K.R.T. Radjiman Wedyodiningrat",
+          "Drs. Mohammad Hatta",
+          "Mr. Mohammad Yamin"
+        ],
+        benar: 1,
+        bahas: "Ketua BPUPKI adalah Dr. K.R.T. Radjiman Wedyodiningrat, didampingi wakil ketua Ichibangase Yosio dan R.P. Soeroso."
+      },
+      {
+        tanya: "3. Kapan sidang pertama BPUPKI dilaksanakan?",
+        opsi: [
+          "10 – 17 Juli 1945",
+          "17 – 18 Agustus 1945",
+          "29 Mei – 1 Juni 1945",
+          "1 – 22 Juni 1945"
+        ],
+        benar: 2,
+        bahas: "Sidang pertama BPUPKI dilaksanakan pada tanggal 29 Mei sampai 1 Juni 1945 untuk merumuskan dasar negara."
+      },
+      {
+        tanya: "4. Tokoh yang mengusulkan konsep 'Negara Integralistik' pada sidang BPUPKI tanggal 31 Mei 1945 adalah...",
+        opsi: [
+          "Mohammad Yamin",
+          "Ir. Soekarno",
+          "H. Agus Salim",
+          "Prof. Dr. Soepomo"
+        ],
+        benar: 3,
+        bahas: "Prof. Dr. Soepomo menyampaikan gagasan Negara Integralistik (negara persatuan yang menyatu dengan seluruh rakyat) pada 31 Mei 1945."
+      },
+      {
+        tanya: "5. Peristiwa penting apa yang terjadi pada tanggal 1 Juni 1945?",
+        opsi: [
+          "Penetapan UUD 1945 oleh PPKI",
+          "Pidato Ir. Soekarno yang memperkenalkan nama Pancasila",
+          "Penandatanganan Piagam Jakarta",
+          "Pembacaan teks Proklamasi Kemerdekaan"
+        ],
+        benar: 1,
+        bahas: "Pada 1 Juni 1945, Ir. Soekarno berpidato mengusulkan lima dasar negara dan menamainya Pancasila."
+      },
+      {
+        tanya: "6. Berapa jumlah anggota panitia kecil yang merumuskan Piagam Jakarta pada 22 Juni 1945?",
+        opsi: [
+          "7 orang",
+          "8 orang",
+          "9 orang",
+          "11 orang"
+        ],
+        benar: 2,
+        bahas: "Panitia tersebut beranggotakan 9 tokoh kebangsaan dan Islam sehingga disebut Panitia Sembilan."
+      },
+      {
+        tanya: "7. Dokumen hasil kesepakatan Panitia Sembilan pada tanggal 22 Juni 1945 dikenal dengan sebutan...",
+        opsi: [
+          "Piagam Jakarta (Jakarta Charter)",
+          "Piagam Bandung",
+          "Dasasila Bandung",
+          "Sumpah Pemuda"
+        ],
+        benar: 0,
+        bahas: "Hasil rapat Panitia Sembilan pada 22 Juni 1945 diberi nama Piagam Jakarta (Jakarta Charter) oleh Mohammad Yamin."
+      },
+      {
+        tanya: "8. Mengapa sila pertama dalam Piagam Jakarta diubah menjadi 'Ketuhanan Yang Maha Esa' pada 18 Agustus 1945?",
+        opsi: [
+          "Karena perintah pemerintah Jepang",
+          "Karena naskah asli Piagam Jakarta hilang",
+          "Demi menjaga persatuan dan keutuhan seluruh bangsa Indonesia",
+          "Karena usulan dari pihak Sekutu"
+        ],
+        benar: 2,
+        bahas: "Perubahan dilakukan melalui musyawarah demi menjaga persatuan bangsa setelah menerima aspirasi masyarakat Indonesia bagian Timur."
+      },
+      {
+        tanya: "9. Lembaga yang mengesahkan Pancasila sebagai dasar negara pada tanggal 18 Agustus 1945 adalah...",
+        opsi: [
+          "BPUPKI",
+          "PPKI",
+          "KNIP",
+          "MPRS"
+        ],
+        benar: 1,
+        bahas: "PPKI (Panitia Persiapan Kemerdekaan Indonesia) mengesahkan Pembukaan UUD 1945 yang memuat Pancasila pada 18 Agustus 1945."
+      },
+      {
+        tanya: "10. Sikap utama para pendiri bangsa dalam proses lahirnya Pancasila yang patut kita teladani adalah...",
+        opsi: [
+          "Memaksakan pendapat kelompok sendiri",
+          "Mengutamakan musyawarah, toleransi, dan persatuan bangsa",
+          "Menolak berdiskusi dengan kelompok yang berbeda",
+          "Mementingkan kepentingan daerah masing-masing"
+        ],
+        benar: 1,
+        bahas: "Para pendiri bangsa mengutamakan musyawarah mufakat, toleransi, dan kepentingan bangsa di atas kepentingan golongan."
+      }
+    ];
+
+    /* ========================================================================
+       VARIABEL STATE APLIKASI
+       ======================================================================== */
+    let indeksMateri = 0;
+    let indeksSoal = 0;
+    let skorKuis = 0;
+    let skorGame1 = 0;
+    let skorGame2 = 0;
+    let tokohTerpilihId = null;
+
+    /* ========================================================================
+       INISIALISASI HALAMAN
+       ======================================================================== */
+    window.onload = function() {
+      // Pasang URL Google Docs & Video
+      document.getElementById("link-google-docs").href = GOOGLE_DOCS_URL;
+      document.getElementById("iframe-video-youtube").src = YOUTUBE_EMBED_URL;
+
+      // Cek apakah data siswa sudah tersimpan sebelumnya
+      const savedNama = localStorage.getItem("pancasila_nama");
+      const savedKelas = localStorage.getItem("pancasila_kelas");
+      if (savedNama && savedKelas) {
+        document.getElementById("input-nama").value = savedNama;
+        document.getElementById("input-kelas").value = savedKelas;
+      }
+
+      renderMateri();
+      renderTokoh();
+      renderTimeline();
+      renderSoalKuis();
+      initPermainan();
+    };
+
+    function mulaiBelajar() {
+      const nama = document.getElementById("input-nama").value.trim();
+      const kelas = document.getElementById("input-kelas").value;
+
+      if (!nama || !kelas) {
+        alert("Silakan isi Nama Lengkap dan pilih Kelas terlebih dahulu!");
+        return;
+      }
+
+      localStorage.setItem("pancasila_nama", nama);
+      localStorage.setItem("pancasila_kelas", kelas);
+
+      document.getElementById("label-identitas-siswa").textContent = `${nama} (${kelas})`;
+      document.getElementById("halaman-pembuka").style.display = "none";
+      document.getElementById("aplikasi-utama").style.display = "flex";
+      perbaruiRingkasanEvaluasi();
+    }
+
+    function kembaliKePembuka() {
+      document.getElementById("aplikasi-utama").style.display = "none";
+      document.getElementById("halaman-pembuka").style.display = "flex";
+    }
+
+    function bukaTab(namaTab, tombolEl) {
+      document.querySelectorAll(".bagian-modul").forEach(sec => sec.classList.remove("aktif"));
+      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("aktif"));
+
+      document.getElementById("tab-" + namaTab).classList.add("aktif");
+      if (tombolEl) tombolEl.classList.add("aktif");
+
+      if (namaTab === "evaluasi") {
+        perbaruiRingkasanEvaluasi();
+      }
+    }
+
+    /* ========================================================================
+       LOGIKA MATERI PEMBELAJARAN
+       ======================================================================== */
+    function renderMateri() {
+      const m = dataMateri[indeksMateri];
+      document.getElementById("wadah-isi-materi").innerHTML = `<h3>${m.judul}</h3>${m.isi}`;
+      document.getElementById("indikator-halaman-materi").textContent = `Bagian ${indeksMateri + 1} dari ${dataMateri.length}`;
+      document.getElementById("bar-progres-materi").style.width = `${((indeksMateri + 1) / dataMateri.length) * 100}%`;
+
+      document.getElementById("btn-materi-prev").disabled = (indeksMateri === 0);
+      document.getElementById("btn-materi-next").disabled = (indeksMateri === dataMateri.length - 1);
+    }
+
+    function gantiMateri(arah) {
+      indeksMateri += arah;
+      if (indeksMateri < 0) indeksMateri = 0;
+      if (indeksMateri >= dataMateri.length) indeksMateri = dataMateri.length - 1;
+      renderMateri();
+    }
+
+    /* ========================================================================
+       LOGIKA TOKOH SEJARAH & POP-UP
+       ======================================================================== */
+    function renderTokoh() {
+      const wadah = document.getElementById("daftar-kartu-tokoh");
+      wadah.innerHTML = dataTokoh.map((t, idx) => `
+        <div class="kartu-tokoh" onclick="bukaDetailTokoh(${idx})">
+          <div class="avatar-tokoh">${t.inisial}</div>
+          <h4>${t.nama}</h4>
+          <span>${t.peran}</span>
+        </div>
+      `).join("");
+    }
+
+    function bukaDetailTokoh(idx) {
+      const t = dataTokoh[idx];
+      document.getElementById("modal-avatar").textContent = t.inisial;
+      document.getElementById("modal-nama-tokoh").textContent = t.nama;
+      document.getElementById("modal-peran-tokoh").textContent = t.peran;
+      document.getElementById("modal-gagasan-tokoh").textContent = t.gagasan;
+      document.getElementById("modal-fakta-tokoh").textContent = t.fakta;
+      document.getElementById("modal-tokoh").style.display = "flex";
+    }
+
+    function tutupModalTokoh(e) {
+      if (e.target.id === "modal-tokoh") {
+        document.getElementById("modal-tokoh").style.display = "none";
+      }
+    }
+
+    /* ========================================================================
+       LOGIKA TIMELINE SEJARAH
+       ======================================================================== */
+    function renderTimeline() {
+      const wadah = document.getElementById("daftar-timeline");
+      wadah.innerHTML = dataTimeline.map(item => `
+        <div class="timeline-item" onclick="this.classList.toggle('terbuka')">
+          <div class="timeline-tanggal">📅 ${item.tanggal}</div>
+          <h4>${item.judul} <span style="font-size:0.8rem; color:#64748b;">(Klik untuk detail)</span></h4>
+          <div class="timeline-detail">${item.detail}</div>
+        </div>
+      `).join("");
+    }
+
+    /* ========================================================================
+       LOGIKA KUIS INTERAKTIF
+       ======================================================================== */
+    function renderSoalKuis() {
+      const q = dataKuis[indeksSoal];
+      document.getElementById("nomor-soal-kuis").textContent = `Soal ${indeksSoal + 1} dari ${dataKuis.length}`;
+      document.getElementById("teks-pertanyaan-kuis").textContent = q.tanya;
+      document.getElementById("pembahasan-kuis").style.display = "none";
+      document.getElementById("btn-soal-berikutnya").style.display = "none";
+
+      const wadahOpsi = document.getElementById("pilihan-jawaban-kuis");
+      wadahOpsi.innerHTML = q.opsi.map((teks, i) => `
+        <button class="opsi-jawaban" onclick="jawabKuis(${i}, this)">${String.fromCharCode(65 + i)}. ${teks}</button>
+      `).join("");
+    }
+
+    function jawabKuis(pilihanIdx, btnEl) {
+      const q = dataKuis[indeksSoal];
+      const semuaBtn = document.querySelectorAll(".opsi-jawaban");
+      semuaBtn.forEach(b => b.disabled = true);
+
+      const boxBahas = document.getElementById("pembahasan-kuis");
+      if (pilihanIdx === q.benar) {
+        btnEl.classList.add("benar");
+        skorKuis += 10;
+        boxBahas.innerHTML = `<strong>✅ Jawaban Benar!</strong><br>${q.bahas}`;
+      } else {
+        btnEl.classList.add("salah");
+        semuaBtn[q.benar].classList.add("benar");
+        boxBahas.innerHTML = `<strong>❌ Kurang Tepat.</strong><br>${q.bahas}`;
+      }
+
+      boxBahas.style.display = "block";
+      const btnNext = document.getElementById("btn-soal-berikutnya");
+      btnNext.textContent = (indeksSoal === dataKuis.length - 1) ? "Lihat Skor Akhir 🏆" : "Soal Berikutnya ➡";
+      btnNext.style.display = "inline-block";
+    }
+
+    function soalBerikutnya() {
+      indeksSoal++;
+      if (indeksSoal < dataKuis.length) {
+        renderSoalKuis();
+      } else {
+        document.getElementById("area-kuis-aktif").style.display = "none";
+        document.getElementById("area-hasil-kuis").style.display = "block";
+        document.getElementById("tampil-skor-kuis").textContent = `${skorKuis} / 100`;
+
+        let predikat = "Perlu Bimbingan (Ayo baca materi lagi!)";
+        if (skorKuis >= 90) predikat = "Sangat Baik (Istimewa 🌟)";
+        else if (skorKuis >= 75) predikat = "Baik (Tuntas 👍)";
+        else if (skorKuis >= 60) predikat = "Cukup (Terus Berlatih 💪)";
+
+        document.getElementById("tampil-predikat-kuis").textContent = "Predikat: " + predikat;
+        perbaruiRingkasanEvaluasi();
+      }
+    }
+
+    function mulaiUlangKuis() {
+      indeksSoal = 0;
+      skorKuis = 0;
+      document.getElementById("area-hasil-kuis").style.display = "none";
+      document.getElementById("area-kuis-aktif").style.display = "block";
+      renderSoalKuis();
+    }
+
+    /* ========================================================================
+       LOGIKA PERMAINAN EDUKATIF
+       ======================================================================== */
+    const pasanganGame = [
+      { id: "1", tokoh: "Ir. Soekarno", gagasan: "Memperkenalkan nama Pancasila pada 1 Juni 1945" },
+      { id: "2", tokoh: "Prof. Dr. Soepomo", gagasan: "Mengusulkan konsep Negara Integralistik (31 Mei 1945)" },
+      { id: "3", tokoh: "Mr. Mohammad Yamin", gagasan: "Pembicara pertama rumusan dasar negara (29 Mei 1945)" },
+      { id: "4", tokoh: "Drs. Mohammad Hatta", gagasan: "Memelopori musyawarah perubahan sila pertama (18 Agustus 1945)" },
+      { id: "5", tokoh: "Dr. Radjiman Wedyodiningrat", gagasan: "Ketua BPUPKI yang menanyakan dasar negara Indonesia" }
+    ];
+
+    let urutanSaatIni = [];
+
+    function initPermainan() {
+      skorGame1 = 0;
+      skorGame2 = 0;
+      tokohTerpilihId = null;
+      document.getElementById("feedback-game-1").textContent = "";
+      document.getElementById("feedback-game-2").textContent = "";
+
+      // Render Tantangan 1
+      const acakGagasan = [...pasanganGame].sort(() => Math.random() - 0.5);
+      document.getElementById("kolom-tokoh-game").innerHTML = pasanganGame.map(p =>
+        `<div class="item-cocok" id="gt-${p.id}" onclick="pilihTokohGame('${p.id}')">👤 ${p.tokoh}</div>`
+      ).join("");
+
+      document.getElementById("kolom-gagasan-game").innerHTML = acakGagasan.map(p =>
+        `<div class="item-cocok" id="gg-${p.id}" onclick="pilihGagasanGame('${p.id}')">💡 ${p.gagasan}</div>`
+      ).join("");
+
+      // Render Tantangan 2 (Acak urutan awal)
+      urutanSaatIni = [
+        { urutan: 3, teks: "Pidato Ir. Soekarno tentang Pancasila (1 Juni 1945)" },
+        { urutan: 1, teks: "Peresmian BPUPKI oleh Jepang (29 April 1945)" },
+        { urutan: 5, teks: "Pengesahan UUD 1945 oleh PPKI (18 Agustus 1945)" },
+        { urutan: 2, teks: "Sidang Pertama BPUPKI dimulai (29 Mei 1945)" },
+        { urutan: 4, teks: "Kesepakatan Piagam Jakarta (22 Juni 1945)" }
+      ];
+      renderDaftarUrutan();
+    }
+
+    function pilihTokohGame(id) {
+      const el = document.getElementById("gt-" + id);
+      if (el.classList.contains("selesai")) return;
+      document.querySelectorAll("#kolom-tokoh-game .item-cocok").forEach(e => e.classList.remove("dipilih"));
+      el.classList.add("dipilih");
+      tokohTerpilihId = id;
+    }
+
+    function pilihGagasanGame(id) {
+      if (!tokohTerpilihId) {
+        alert("Klik nama tokoh di kolom kiri terlebih dahulu!");
+        return;
+      }
+      const elGagasan = document.getElementById("gg-" + id);
+      const elTokoh = document.getElementById("gt-" + tokohTerpilihId);
+      if (elGagasan.classList.contains("selesai")) return;
+
+      if (tokohTerpilihId === id) {
+        elTokoh.classList.remove("dipilih");
+        elTokoh.classList.add("selesai");
+        elGagasan.classList.add("selesai");
+        skorGame1 += 10;
+        document.getElementById("feedback-game-1").style.color = "var(--hijau)";
+        document.getElementById("feedback-game-1").textContent = `✔ Tepat! Skor Tantangan 1: ${skorGame1} / 50`;
+      } else {
+        document.getElementById("feedback-game-1").style.color = "var(--merah)";
+        document.getElementById("feedback-game-1").textContent = "✖ Pasangan belum cocok, coba perhatikan tanggal dan gagasannya!";
+      }
+      tokohTerpilihId = null;
+      perbaruiRingkasanEvaluasi();
+    }
+
+    function renderDaftarUrutan() {
+      const wadah = document.getElementById("daftar-urutan-game");
+      wadah.innerHTML = urutanSaatIni.map((item, idx) => `
+        <div class="urutan-baris">
+          <span><strong>${idx + 1}.</strong> ${item.teks}</span>
+          <div>
+            <button class="tombol-urut" onclick="geserUrutan(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>⬆</button>
+            <button class="tombol-urut" onclick="geserUrutan(${idx}, 1)" ${idx === urutanSaatIni.length - 1 ? "disabled" : ""}>⬇</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function geserUrutan(idx, arah) {
+      const target = idx + arah;
+      if (target < 0 || target >= urutanSaatIni.length) return;
+      [urutanSaatIni[idx], urutanSaatIni[target]] = [urutanSaatIni[target], urutanSaatIni[idx]];
+      renderDaftarUrutan();
+    }
+
+    function periksaUrutanSejarah() {
+      let benarCount = 0;
+      urutanSaatIni.forEach((item, idx) => {
+        if (item.urutan === idx + 1) benarCount++;
+      });
+      skorGame2 = benarCount * 10;
+      const fb = document.getElementById("feedback-game-2");
+      if (benarCount === 5) {
+        fb.style.color = "var(--hijau)";
+        fb.textContent = "🎉 Sempurna! Seluruh urutan peristiwa sejarah sudah benar (50 / 50 Poin).";
+      } else {
+        fb.style.color = "var(--merah)";
+        fb.textContent = `Masih ada urutan yang tertukar. Posisi benar: ${benarCount} dari 5 (Skor: ${skorGame2} / 50).`;
+      }
+      perbaruiRingkasanEvaluasi();
+    }
+
+    function resetPermainan() {
+      initPermainan();
+      perbaruiRingkasanEvaluasi();
+    }
+
+    /* ========================================================================
+       LOGIKA REFLEKSI, EVALUASI & PENGIRIMAN KE GOOGLE SHEETS
+       ======================================================================== */
+    function ambilTeksRefleksi() {
+      const r1 = document.getElementById("refleksi-1").value.trim() || "-";
+      const r2 = document.getElementById("refleksi-2").value.trim() || "-";
+      const r3 = document.getElementById("refleksi-3").value.trim() || "-";
+      return `1) Pengetahuan baru: ${r1} | 2) Pentingnya sejarah: ${r2} | 3) Penerapan: ${r3}`;
+    }
+
+    function simpanRefleksiLokal() {
+      document.getElementById("notif-refleksi").style.display = "block";
+      perbaruiRingkasanEvaluasi();
+    }
+
+    function perbaruiRingkasanEvaluasi() {
+      const nama = localStorage.getItem("pancasila_nama") || "-";
+      const kelas = localStorage.getItem("pancasila_kelas") || "-";
+      const totalGame = skorGame1 + skorGame2;
+      const tanggal = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+
+      let ket = "Belum Tuntas (Silakan selesaikan kuis & permainan)";
+      if (skorKuis >= 75 && totalGame >= 70) {
+        ket = "Tuntas & Sangat Memuaskan 🌟";
+      } else if (skorKuis >= 60 || totalGame >= 60) {
+        ket = "Cukup Baik (Dapat ditingkatkan lagi)";
+      }
+
+      document.getElementById("eval-nama").textContent = nama;
+      document.getElementById("eval-kelas").textContent = kelas;
+      document.getElementById("eval-tanggal").textContent = tanggal;
+      document.getElementById("eval-skor-kuis").textContent = `${skorKuis} / 100`;
+      document.getElementById("eval-skor-game").textContent = `${totalGame} / 100`;
+      document.getElementById("eval-keterangan").textContent = ket;
+      document.getElementById("eval-refleksi").textContent = ambilTeksRefleksi();
+    }
+
+    async function kirimDataKeGoogleSheets() {
+      const statusBox = document.getElementById("status-pengiriman");
+      const btnKirim = document.getElementById("btn-kirim-sheets");
+
+      if (GOOGLE_SCRIPT_URL === "MASUKKAN_URL_WEB_APP_GOOGLE_APPS_SCRIPT" || !GOOGLE_SCRIPT_URL.startsWith("http")) {
+        statusBox.style.display = "block";
+        statusBox.style.background = "#fee2e2";
+        statusBox.style.color = "#991b1b";
+        statusBox.textContent = "⚠️ URL Google Apps Script belum dipasang oleh guru pada variabel GOOGLE_SCRIPT_URL.";
+        return;
+      }
+
+      const payload = {
+        nama: localStorage.getItem("pancasila_nama") || "Anonim",
+        kelas: localStorage.getItem("pancasila_kelas") || "-",
+        skorKuis: skorKuis,
+        skorPermainan: skorGame1 + skorGame2,
+        refleksi: ambilTeksRefleksi(),
+        tanggal: new Date().toLocaleString("id-ID")
+      };
+
+      btnKirim.disabled = true;
+      btnKirim.textContent = "⏳ Sedang mengirim data...";
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        statusBox.style.display = "block";
+        statusBox.style.background = "#d1fae5";
+        statusBox.style.color = "#065f46";
+        statusBox.textContent = "✅ Berhasil! Data hasil belajar dan refleksi telah dikirim ke Google Sheets guru.";
+      } catch (error) {
+        statusBox.style.display = "block";
+        statusBox.style.background = "#fee2e2";
+        statusBox.style.color = "#991b1b";
+        statusBox.textContent = "❌ Gagal mengirim data. Periksa koneksi internetmu lalu coba klik tombol kirim lagi.";
+      } finally {
+        btnKirim.disabled = false;
+        btnKirim.textContent = "📤 Kirim Hasil Belajar ke Guru (Google Sheets)";
+      }
+    }
+  </script>
+</body>
+</html>
